@@ -357,9 +357,21 @@
 }
 
 - (void)unsubscribe:(FlutterMethodCall *)call withResult:(FlutterResult)result {
+    __block BOOL hasCompletedResult = NO;
+    void (^completeResult)(id) = ^(id value) {
+        dispatch_async(dispatch_get_main_queue(), ^{
+            if (hasCompletedResult) {
+                return;
+            }
+            hasCompletedResult = YES;
+            result(value);
+        });
+    };
+
     dispatch_async(dispatch_get_main_queue(), ^{
-        [CleverPush unsubscribe];
-        result(nil);
+        [CleverPush unsubscribe:^(BOOL success) {
+            completeResult([NSNumber numberWithBool:success]);
+        }];
     });
 }
 

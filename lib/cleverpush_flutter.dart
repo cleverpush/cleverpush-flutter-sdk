@@ -99,8 +99,10 @@ class CleverPush {
     return result;
   }
 
-  Future<void> unsubscribe() async {
-    return await _channel.invokeMethod("CleverPush#unsubscribe");
+  Future<bool> unsubscribe() async {
+    final bool? success =
+        await _channel.invokeMethod<bool>("CleverPush#unsubscribe");
+    return success ?? false;
   }
 
   Future<String> getSubscriptionId() async {
