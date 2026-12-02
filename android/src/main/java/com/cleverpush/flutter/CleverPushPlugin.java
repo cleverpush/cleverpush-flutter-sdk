@@ -32,6 +32,7 @@ import com.cleverpush.listener.NotificationsCallbackListener;
 import com.cleverpush.listener.SubscribedCallbackListener;
 import com.cleverpush.listener.SubscribedListener;
 import com.cleverpush.listener.TopicsDialogListener;
+import com.cleverpush.listener.UnsubscribedListener;
 import com.cleverpush.util.ColorUtils;
 
 import org.json.JSONArray;
@@ -340,9 +341,35 @@ public class CleverPushPlugin extends FlutterMessengerResponder implements Metho
         }, this.activity);
     }
 
-    private void unsubscribe(MethodCall call, Result result) {
-        CleverPush.getInstance(context).unsubscribe();
-        replySuccess(result, null);
+    private void unsubscribe(MethodCall call, final Result result) {
+        CleverPush cleverPush = CleverPush.getInstance(context);
+        String channelId = cleverPush.getChannelId(context);
+        if (channelId == null || channelId.isEmpty()) {
+            replySuccess(result, false);
+            return;
+        }
+
+        final boolean[] hasCompletedResult = {false};
+        UnsubscribedListener listener = new UnsubscribedListener() {
+            private void complete(boolean success) {
+                if (hasCompletedResult[0]) {
+                    return;
+                }
+                hasCompletedResult[0] = true;
+                replySuccess(result, success);
+            }
+
+            @Override
+            public void onSuccess() {
+                complete(true);
+            }
+
+            @Override
+            public void onFailure(Throwable throwable) {
+                complete(false);
+            }
+        };
+        cleverPush.unsubscribe(listener);
     }
 
     private void enableAppBanners(Result result) {

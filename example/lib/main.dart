@@ -120,8 +120,12 @@ class _MyAppState extends State<MyApp> {
     print("Subscribed: $id");
   }
 
-  void _handleUnsubscribe() {
-    CleverPush.shared.unsubscribe();
+  void _handleUnsubscribe() async {
+    final bool success = await CleverPush.shared.unsubscribe();
+    print(success ? "Unsubscribed" : "Unsubscribe failed");
+    setState(() {
+      _debugLabelString = success ? "Unsubscribed" : "Unsubscribe failed";
+    });
   }
 
   void _handleIsSubscribed() {
