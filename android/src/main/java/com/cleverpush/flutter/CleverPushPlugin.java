@@ -342,6 +342,13 @@ public class CleverPushPlugin extends FlutterMessengerResponder implements Metho
     }
 
     private void unsubscribe(MethodCall call, final Result result) {
+        CleverPush cleverPush = CleverPush.getInstance(context);
+        String channelId = cleverPush.getChannelId(context);
+        if (channelId == null || channelId.isEmpty()) {
+            replySuccess(result, false);
+            return;
+        }
+
         final boolean[] hasCompletedResult = {false};
         UnsubscribedListener listener = new UnsubscribedListener() {
             private void complete(boolean success) {
@@ -362,7 +369,7 @@ public class CleverPushPlugin extends FlutterMessengerResponder implements Metho
                 complete(false);
             }
         };
-        CleverPush.getInstance(context).unsubscribe(listener);
+        cleverPush.unsubscribe(listener);
     }
 
     private void enableAppBanners(Result result) {
