@@ -1,3 +1,7 @@
+## 1.24.45 (07.12.2026)
+* Updated native iOS + Android SDKs
+* Implemented a callback for the unsubscribe method.
+
 ## 1.24.44 (18.11.2026)
 * Updated native iOS + Android SDKs
 
