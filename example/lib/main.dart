@@ -90,7 +90,7 @@ class _MyAppState extends State<MyApp> {
     });
 
     // CleverPush Channel ID
-    await CleverPush.shared.init("zETeJFCgzbcfeLdaJ", true);
+    await CleverPush.shared.init("CHANNEL_ID", true);
 
     CleverPush.shared.enableAppBanners();
 
