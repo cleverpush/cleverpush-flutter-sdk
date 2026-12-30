@@ -105,7 +105,9 @@ public class CleverPushPlugin extends FlutterMessengerResponder implements Metho
     }
 
     @Override
-    public void onMethodCall(MethodCall call, Result result) {
+    public void onMethodCall(MethodCall call, Result rawResult) {
+        // Flutter throws if a result is answered twice, so ignore repeated native callbacks.
+        final Result result = new SingleReplyResult(rawResult, call.method);
         if (call.method.contentEquals("CleverPush#init")) {
             this.initCleverPush(call, result);
         } else if (call.method.contentEquals("CleverPush#subscribe")) {
